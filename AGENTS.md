@@ -31,6 +31,8 @@ Never commit:
 - Personal data beyond what the portfolio intentionally publishes (no private phone numbers, home address, third parties' data).
 - Machine-specific state: absolute paths containing a home directory, `.claude/settings.local.json`, IDE workspace files, logs, build outputs.
 
+Blog posts don't go up without Ciro's explicit OK. Before committing, pushing or opening a pull request with a new or changed post, open the generated page for him to read the final text in both languages, and wait for an explicit "go ahead" in chat. Answers to review questions, a teammate's brief or an earlier approval don't count: the OK is for that exact text.
+
 Before every commit, review `git diff --staged` for the above, stage explicit paths instead of `git add -A`/`git add .`, and add any new kind of local/generated file to `.gitignore` instead of leaving it to chance. If something sensitive was already committed or pushed, stop and tell Ciro immediately instead of silently amending or force-pushing: a leaked secret must be rotated first, history cleanup is secondary.
 
 ## How to document
