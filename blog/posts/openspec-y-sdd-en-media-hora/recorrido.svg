@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Recorrido de un cambio con OpenSpec</title>
+  <desc id="d">Seis pasos que se alternan entre la persona y el agente: pedir el cambio, proponer, leer y decidir, implementar, revisar y validar, archivar y abrir la pull request.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="780" height="430" rx="14" fill="#f6f4ee"/>
+  <text x="24" y="38" font-size="17" font-weight="700" fill="#1f2328">Recorrido de un cambio</text>
+
+  <text x="24" y="112" font-size="14" font-weight="700" fill="#1f2328">Tú</text>
+  <text x="24" y="292" font-size="14" font-weight="700" fill="#2f5d9b">El agente</text>
+  <line x1="24" y1="205" x2="756" y2="205" stroke="#d8d4c8" stroke-dasharray="4 5"/>
+
+  <g fill="#ffffff" stroke="#1f2328" stroke-width="1.5">
+    <rect x="112" y="62" width="200" height="96" rx="10"/>
+    <rect x="334" y="62" width="200" height="96" rx="10"/>
+    <rect x="556" y="62" width="200" height="96" rx="10"/>
+  </g>
+  <g fill="#e6eefa" stroke="#2f5d9b" stroke-width="1.5">
+    <rect x="112" y="242" width="200" height="96" rx="10"/>
+    <rect x="334" y="242" width="200" height="96" rx="10"/>
+    <rect x="556" y="242" width="200" height="96" rx="10"/>
+  </g>
+
+  <g fill="#1f2328" font-size="14">
+    <text x="126" y="88" font-weight="700">1. Pides el cambio</text>
+    <text x="126" y="110" font-size="12.5">Qué quieres, dónde mirar</text>
+    <text x="126" y="127" font-size="12.5">y dónde parar.</text>
+
+    <text x="348" y="88" font-weight="700">3. Lees y decides</text>
+    <text x="348" y="110" font-size="12.5">Iteras hasta que el plan</text>
+    <text x="348" y="127" font-size="12.5">te convence.</text>
+
+    <text x="570" y="88" font-weight="700">5. Revisas y validas</text>
+    <text x="570" y="110" font-size="12.5">Pasan los tests y miras</text>
+    <text x="570" y="127" font-size="12.5">qué ha cambiado.</text>
+
+    <text x="126" y="268" font-weight="700">2. Propone</text>
+    <text x="126" y="290" font-size="12.5">Escribe propuesta, diseño,</text>
+    <text x="126" y="307" font-size="12.5">spec y tareas.</text>
+
+    <text x="348" y="268" font-weight="700">4. Implementa</text>
+    <text x="348" y="290" font-size="12.5">Hace las tareas una a una.</text>
+    <text x="348" y="307" font-size="12.5">Tú te vas a otra cosa.</text>
+
+    <text x="570" y="268" font-weight="700">6. Archiva y abre la PR</text>
+    <text x="570" y="290" font-size="12.5">El cambio se cierra y las</text>
+    <text x="570" y="307" font-size="12.5">specs quedan al día.</text>
+  </g>
+
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M212 158 V240"/>
+    <path d="M290 242 L354 161"/>
+    <path d="M434 158 V240"/>
+    <path d="M512 242 L576 161"/>
+    <path d="M656 158 V240"/>
+  </g>
+
+  <g font-size="12" fill="#57606a">
+    <rect x="24" y="372" width="12" height="12" rx="3" fill="#1f2328"/>
+    <text x="44" y="383">Commit del plan, entre el 2 y el 3, para ver el diff de lo que cambie al discutirlo.</text>
+    <rect x="24" y="396" width="12" height="12" rx="3" fill="#1f2328"/>
+    <text x="44" y="407">Commit entre el 4 y el 5, recomendable al empezar, para ver qué ha tocado el agente.</text>
+  </g>
+</svg>
