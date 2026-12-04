@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.1"
+agp = "9.5.3"
 android-compileSdk = "37"
 android-minSdk = "29"
 android-targetSdk = "37"
@@ -12,11 +12,11 @@ androidx-testExt = "1.3.0"
 composeMultiplatform = "1.12.2"
 junit = "4.13.2"
 kotlin = "2.4.21"
-kotlin-wrappers = "2026.11.1"
+kotlin-wrappers = "2026.11.4"
 kotlinx-coroutines = "1.11.0"
 material3 = "1.12.0-alpha03"
 pdfbox = "3.0.8"
-commonmark = "0.32.0"
+commonmark = "0.33.0"
 snakeyaml-engine = "3.2"
 
 [libraries]

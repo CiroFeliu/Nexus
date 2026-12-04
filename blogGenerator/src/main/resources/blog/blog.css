@@ -393,7 +393,6 @@ main.container {
 .post-body pre {
     margin: 0 0 24px;
     padding: 16px 20px;
-    overflow-x: auto;
     border: 1px solid var(--color-outline-variant);
     border-radius: var(--radius-small);
     background: var(--color-surface-container-low);
@@ -404,8 +403,8 @@ main.container {
 
 .post-body pre code {
     font-size: inherit;
-    white-space: pre;
-    overflow-wrap: normal;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .post-body table {

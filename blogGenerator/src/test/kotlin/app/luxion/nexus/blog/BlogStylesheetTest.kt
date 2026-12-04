@@ -28,6 +28,25 @@ class BlogStylesheetTest {
             .associate { it.groupValues[1] to it.groupValues[2].uppercase() }
     }
 
+    private fun rule(selector: String): String =
+        css.substringAfter("\n$selector {").substringBefore("}")
+
+    @Test
+    fun codeBlockLinesWrapInsideTheBlock() {
+        val code = rule(".post-body pre code")
+
+        assertTrue("white-space: pre-wrap;" in code, code)
+        assertTrue("overflow-wrap: anywhere;" in code, code)
+    }
+
+    @Test
+    fun codeBlocksDeclareNoHorizontalScroll() {
+        val block = rule(".post-body pre")
+
+        assertTrue("padding:" in block, block)
+        assertTrue("overflow" !in block, block)
+    }
+
     @Test
     fun lightColorsMatchThePortfolioLightScheme() {
         val light = cssColors(css.substringBefore("@media (prefers-color-scheme: dark)"))
