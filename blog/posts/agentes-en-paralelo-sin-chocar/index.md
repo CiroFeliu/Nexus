@@ -69,13 +69,13 @@ Docker Compose es solo un ejemplo. El proyecto nació alrededor de Android, así
 En macOS:
 
 ```bash
-brew tap LuxionServer/shogunai
-brew trust --tap LuxionServer/shogunai
+brew tap CiroFeliu/shogunai
+brew trust --tap CiroFeliu/shogunai
 brew install --cask shogunai
 ```
 
-En Windows con `winget install LuxionServer.ShogunAi` o con Scoop, y en Linux con el `.deb` de la [última release](https://github.com/LuxionServer/ShogunAi/releases/latest).
+En Windows con `winget install CiroFeliu.ShogunAi` o con Scoop, y en Linux con el `.deb` de la [última release](https://github.com/CiroFeliu/ShogunAi/releases/latest).
 
-Abres la app, añades tu repositorio y, si tiene un `compose.yaml` o una build de Gradle, te sugiere los proveedores que encajan. Todo lo demás está en el [repositorio](https://github.com/LuxionServer/ShogunAi), que es código abierto, y si quieres reproducir el vídeo tal cual, el proyecto de la demo con sus tres tareas está en [shogunai-demo](https://github.com/LuxionServer/shogunai-demo).
+Abres la app, añades tu repositorio y, si tiene un `compose.yaml` o una build de Gradle, te sugiere los proveedores que encajan. Todo lo demás está en el [repositorio](https://github.com/CiroFeliu/ShogunAi), que es código abierto, y si quieres reproducir el vídeo tal cual, el proyecto de la demo con sus tres tareas está en [shogunai-demo](https://github.com/CiroFeliu/shogunai-demo).
 
-Si tú también lanzas varios agentes a la vez y algo de esto te suena, me interesa mucho saber qué es lo que te choca en tu stack. [Abre un issue](https://github.com/LuxionServer/ShogunAi/issues) o escríbeme, sin problema.
+Si tú también lanzas varios agentes a la vez y algo de esto te suena, me interesa mucho saber qué es lo que te choca en tu stack. [Abre un issue](https://github.com/CiroFeliu/ShogunAi/issues) o escríbeme, sin problema.

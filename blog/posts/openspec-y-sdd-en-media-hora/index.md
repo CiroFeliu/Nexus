@@ -182,7 +182,7 @@ La pull request pasó sus cuatro checks, los tests en Linux, Windows y macOS y l
 
 ## Las cuentas
 
-El git es público, lo puedes validar. El commit del plan es de las 20:46, el del plan corregido de las 20:53 y la [pull request](https://github.com/LuxionServer/ShogunAi/pull/331) se abrió a las 21:13, con 26 ficheros tocados, 500 líneas añadidas y 34 quitadas. El [cambio archivado](https://github.com/LuxionServer/ShogunAi/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) está en el repositorio con sus cuatro ficheros, junto a otros 211.
+El git es público, lo puedes validar. El commit del plan es de las 20:46, el del plan corregido de las 20:53 y la [pull request](https://github.com/CiroFeliu/ShogunAi/pull/331) se abrió a las 21:13, con 26 ficheros tocados, 500 líneas añadidas y 34 quitadas. El [cambio archivado](https://github.com/CiroFeliu/ShogunAi/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) está en el repositorio con sus cuatro ficheros, junto a otros 211.
 
 Esos 32 minutos son con mi configuración, que lleva meses afinándose. No sé cuánto tarda alguien que lo inicializa por primera vez, y no voy a prometer que sea media hora de reloj. Lo que sí sé es que mi parte fueron tres decisiones: que las dos piezas no se desalinearan, hasta dónde aplicarlo y el visto bueno.
 

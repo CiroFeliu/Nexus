@@ -72,6 +72,6 @@ Si volviera a empezar el proyecto ahora, no perdería tanto tiempo en la parte d
 
 ## Cómo probarlo
 
-La app de la demo está en [shogunai-demo-mobile](https://github.com/LuxionServer/shogunai-demo-mobile), con sus tres tareas y la rama `without-shogunai` para ver la diferencia, y la instalación de ShogunAi está en el [repositorio](https://github.com/LuxionServer/ShogunAi). Si trabajas con Flutter también hay provider.
+La app de la demo está en [shogunai-demo-mobile](https://github.com/CiroFeliu/shogunai-demo-mobile), con sus tres tareas y la rama `without-shogunai` para ver la diferencia, y la instalación de ShogunAi está en el [repositorio](https://github.com/CiroFeliu/ShogunAi). Si trabajas con Flutter también hay provider.
 
 Publico esto para dejar de desarrollar en la oscuridad. Si eres desarrollador móvil y tienes los mismos problemas, prueba la herramienta y dame feedback.
