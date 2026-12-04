@@ -182,7 +182,7 @@ The pull request passed its four checks, the tests on Linux, Windows and macOS a
 
 ## The numbers
 
-The git history is public, you can verify it. The plan's commit is from 20:46, the corrected plan's from 20:53 and the [pull request](https://github.com/LuxionServer/ShogunAi/pull/331) was opened at 21:13, with 26 files touched, 500 lines added and 34 removed. The [archived change](https://github.com/LuxionServer/ShogunAi/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) is in the repository with its four files, next to 211 others.
+The git history is public, you can verify it. The plan's commit is from 20:46, the corrected plan's from 20:53 and the [pull request](https://github.com/CiroFeliu/ShogunAi/pull/331) was opened at 21:13, with 26 files touched, 500 lines added and 34 removed. The [archived change](https://github.com/CiroFeliu/ShogunAi/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) is in the repository with its four files, next to 211 others.
 
 Those 32 minutes are with my setup, which has been tuned for months. I don't know how long it takes someone who initializes it for the first time, and I'm not going to promise it's half an hour on the clock. What I do know is that my part was three decisions: that the two pieces didn't drift apart, how far to apply it and the go-ahead.
 

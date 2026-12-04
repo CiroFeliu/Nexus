@@ -118,7 +118,7 @@ object ProjectsSection {
                 ),
             ),
             techStack = listOf("Kotlin Multiplatform", "Desktop"),
-            link = "https://github.com/LuxionServer/ShogunAi",
+            link = "https://github.com/CiroFeliu/ShogunAi",
             featured = true,
         ),
         Project(
