@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Los cuatro ficheros de un cambio de OpenSpec</title>
+  <desc id="d">La carpeta de un cambio contiene proposal.md, design.md, la spec y tasks.md. Cada uno responde a una pregunta. Al archivar, la carpeta pasa al archivo y la spec se integra en las specs del proyecto.</desc>
+  <rect width="780" height="440" rx="14" fill="#f6f4ee"/>
+  <text x="24" y="38" font-size="17" font-weight="700" fill="#1f2328">Dentro de un cambio</text>
+  <text x="24" y="62" font-size="13" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">openspec/changes/multirepo-pods-output/</text>
+
+  <g fill="#ffffff" stroke="#1f2328" stroke-width="1.5">
+    <rect x="24" y="80" width="732" height="62" rx="10"/>
+    <rect x="24" y="152" width="732" height="62" rx="10"/>
+    <rect x="24" y="224" width="732" height="62" rx="10"/>
+    <rect x="24" y="296" width="732" height="62" rx="10"/>
+  </g>
+
+  <g font-size="14" fill="#1f2328">
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700">
+      <text x="40" y="116">proposal.md</text>
+      <text x="40" y="188">design.md</text>
+      <text x="40" y="260">specs/…/spec.md</text>
+      <text x="40" y="332">tasks.md</text>
+    </g>
+    <g font-weight="700">
+      <text x="220" y="106">¿Ha entendido lo que quiero?</text>
+      <text x="220" y="178">¿Cómo lo va a resolver?</text>
+      <text x="220" y="250">¿Qué tiene que cumplirse siempre?</text>
+      <text x="220" y="322">¿Qué pasos va a dar?</text>
+    </g>
+    <g font-size="12.5" fill="#57606a">
+      <text x="220" y="127">Qué cambia y por qué. Es lo primero que leo.</text>
+      <text x="220" y="199">Decisiones, alternativas descartadas y lo que queda fuera.</text>
+      <text x="220" y="271">Requisitos con escenarios: cuando pasa esto, tiene que pasar esto otro.</text>
+      <text x="220" y="343">Lista con casillas que el agente va marcando al implementar.</text>
+    </g>
+  </g>
+
+  <rect x="24" y="376" width="732" height="44" rx="10" fill="#e6eefa" stroke="#2f5d9b" stroke-width="1.5"/>
+  <text x="40" y="403" font-size="12.5" fill="#1f2328"><tspan font-weight="700">Al archivar:</tspan> la carpeta pasa a <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">changes/archive/</tspan> con su fecha y la spec se integra en <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">openspec/specs/</tspan>.</text>
+</svg>

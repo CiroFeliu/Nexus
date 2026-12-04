@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">The path of a change with OpenSpec</title>
+  <desc id="d">Six steps that alternate between the person and the agent: ask for the change, propose, read and decide, implement, review and validate, archive and open the pull request.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="780" height="430" rx="14" fill="#f6f4ee"/>
+  <text x="24" y="38" font-size="17" font-weight="700" fill="#1f2328">The path of a change</text>
+
+  <text x="24" y="112" font-size="14" font-weight="700" fill="#1f2328">You</text>
+  <text x="24" y="292" font-size="14" font-weight="700" fill="#2f5d9b">The agent</text>
+  <line x1="24" y1="205" x2="756" y2="205" stroke="#d8d4c8" stroke-dasharray="4 5"/>
+
+  <g fill="#ffffff" stroke="#1f2328" stroke-width="1.5">
+    <rect x="112" y="62" width="200" height="96" rx="10"/>
+    <rect x="334" y="62" width="200" height="96" rx="10"/>
+    <rect x="556" y="62" width="200" height="96" rx="10"/>
+  </g>
+  <g fill="#e6eefa" stroke="#2f5d9b" stroke-width="1.5">
+    <rect x="112" y="242" width="200" height="96" rx="10"/>
+    <rect x="334" y="242" width="200" height="96" rx="10"/>
+    <rect x="556" y="242" width="200" height="96" rx="10"/>
+  </g>
+
+  <g fill="#1f2328" font-size="14">
+    <text x="126" y="88" font-weight="700">1. You ask for the change</text>
+    <text x="126" y="110" font-size="12.5">What you want, where to look</text>
+    <text x="126" y="127" font-size="12.5">and where to stop.</text>
+
+    <text x="348" y="88" font-weight="700">3. You read and decide</text>
+    <text x="348" y="110" font-size="12.5">You iterate until the plan</text>
+    <text x="348" y="127" font-size="12.5">convinces you.</text>
+
+    <text x="570" y="88" font-weight="700">5. You review and validate</text>
+    <text x="570" y="110" font-size="12.5">Tests pass and you look at</text>
+    <text x="570" y="127" font-size="12.5">what changed.</text>
+
+    <text x="126" y="268" font-weight="700">2. It proposes</text>
+    <text x="126" y="290" font-size="12.5">Writes the proposal, design,</text>
+    <text x="126" y="307" font-size="12.5">spec and tasks.</text>
+
+    <text x="348" y="268" font-weight="700">4. It implements</text>
+    <text x="348" y="290" font-size="12.5">Does the tasks one by one.</text>
+    <text x="348" y="307" font-size="12.5">You go do something else.</text>
+
+    <text x="570" y="268" font-weight="700">6. Archive and open the PR</text>
+    <text x="570" y="290" font-size="12.5">The change is closed and</text>
+    <text x="570" y="307" font-size="12.5">the specs are up to date.</text>
+  </g>
+
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M212 158 V240"/>
+    <path d="M290 242 L354 161"/>
+    <path d="M434 158 V240"/>
+    <path d="M512 242 L576 161"/>
+    <path d="M656 158 V240"/>
+  </g>
+
+  <g font-size="12" fill="#57606a">
+    <rect x="24" y="372" width="12" height="12" rx="3" fill="#1f2328"/>
+    <text x="44" y="383">Commit the plan, between 2 and 3, to see the diff of what changes while you discuss it.</text>
+    <rect x="24" y="396" width="12" height="12" rx="3" fill="#1f2328"/>
+    <text x="44" y="407">Commit between 4 and 5, a good idea when starting out, to see what the agent touched.</text>
+  </g>
+</svg>
