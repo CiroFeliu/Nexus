@@ -7,7 +7,9 @@ translationKey: openspec-and-sdd-in-half-an-hour
 tags: [ai, agents, openspec]
 ---
 
-On December 4th I made a change in ShogunAi, one of my personal projects, and I talked through it out loud while it happened so I could write this post. From the moment I launched it until the pull request was open, 32 minutes went by, and of those 32 I'd say 5 were mine: the time it took me to read the plan and decide a couple of things. The rest of the time the agent worked and I was doing something else.
+*I published this post when the project was still called ShogunAi. It's Taxilane now, and I've updated the names and commands.*
+
+On December 4th I made a change in Taxilane, one of my personal projects, and I talked through it out loud while it happened so I could write this post. From the moment I launched it until the pull request was open, 32 minutes went by, and of those 32 I'd say 5 were mine: the time it took me to read the plan and decide a couple of things. The rest of the time the agent worked and I was doing something else.
 
 I planned that change with OpenSpec, like practically everything I do. So let's go with that: what it is, how to set it up in a project and how to make a full change. The idea of this post, more than telling a personal story, is that when you close it you have OpenSpec initialized and you've made your first change, without assuming you know anything beforehand.
 
@@ -19,7 +21,7 @@ SDD stands for spec-driven development, which comes down to writing what is goin
 
 It didn't bring me a revolutionary methodology, because I already planned before coding. What it did bring me is the frame: being able to remember why I made certain decisions and to keep an eye on the decisions the agent makes. It's bureaucracy, but I don't mind, because the one who writes it and has to follow it is the agent. I read.
 
-An example. In summer, when I started adding worktrees to ShogunAi, which are copies of the folders you work in so that agents don't crash into each other, the agent decided on its own that the ones of finished changes weren't deleted. My disk kept filling up with crap. When I went back to the decision to understand why it had been done that way, I found that it was written down and that I hadn't read it. Taking your foot off the agent's neck too early, without having the protections in place, is a good lesson, and without that record I wouldn't even have known where to look.
+An example. In summer, when I started adding worktrees to Taxilane, which are copies of the folders you work in so that agents don't crash into each other, the agent decided on its own that the ones of finished changes weren't deleted. My disk kept filling up with crap. When I went back to the decision to understand why it had been done that way, I found that it was written down and that I hadn't read it. Taking your foot off the agent's neck too early, without having the protections in place, is a good lesson, and without that record I wouldn't even have known where to look.
 
 ## What you need before you start
 
@@ -70,7 +72,7 @@ You ask for the change, the agent proposes, you read and decide until you end up
 
 ## A real change, start to finish
 
-Let's go with the one from December 4th. The only thing you need to know about ShogunAi to follow it is that it has three pieces: the core, which is where the logic lives, the CLI, which is a program that runs in the terminal, and the desktop app. The change was small. When creating worktrees for several repositories at once, the desktop app already told you which folders needed `pod install`, which is a command that installs dependencies on iOS, and the CLI said nothing.
+Let's go with the one from December 4th. The only thing you need to know about Taxilane to follow it is that it has three pieces: the core, which is where the logic lives, the CLI, which is a program that runs in the terminal, and the desktop app. The change was small. When creating worktrees for several repositories at once, the desktop app already told you which folders needed `pod install`, which is a command that installs dependencies on iOS, and the CLI said nothing.
 
 I picked it from three candidates on the roadmap. One of the discarded ones was giving more room to a text on a screen, and the reason to discard it seems useful to me for someone starting out: it's tiny, but it's interface, you have to check it by eye and OpenSpec doesn't shine much on a change like that. To learn, it's better to take one with a real why, a design decision and a result you can check.
 
@@ -79,7 +81,7 @@ I picked it from three candidates on the roadmap. One of the discarded ones was 
 I have this very automated and the message is written by a main agent, but what reached the agent that plans had three parts, and they're the ones you'd have to write yourself: what I want, where to look and where to stop. By hand it would be something like this:
 
 ```text
-/openspec-propose I want shogun new, when it creates a multirepo
+/openspec-propose I want taxilane new, when it creates a multirepo
 group, to name the folders that still need pod install, as the
 desktop app's dialog already does.
 
@@ -99,7 +101,7 @@ The agent came back with the four files and a summary. The proposal started with
 ## Why
 
 The desktop app's multirepo "New change" dialog names those
-folders, but `shogun new` creating a multirepo group prints
+folders, but `taxilane new` creating a multirepo group prints
 nothing about them. An agent creating a group from the command
 line gets an iOS worktree that can't build and isn't told why.
 ```
@@ -131,10 +133,10 @@ And this is how a scenario of the spec reads, which is what later becomes a test
 
 ```markdown
 #### Scenario: Pods that couldn't be prepared
-- **WHEN** `shogun new TASK-12` couldn't prepare the pods
+- **WHEN** `taxilane new TASK-12` couldn't prepare the pods
   with the error `git failed`
 - **THEN** standard error has the line
-  `shogun: couldn't prepare the pods: git failed`
+  `taxilane: couldn't prepare the pods: git failed`
 ```
 
 This second round I only skimmed, watching the diff while the agent wrote it. An Opus 5.5 already gives a pretty good result and I trust the summary quite a lot. To someone starting out, whose level of trust is much lower than mine, I'd say read the whole diff.
@@ -182,7 +184,7 @@ The pull request passed its four checks, the tests on Linux, Windows and macOS a
 
 ## The numbers
 
-The git history is public, you can verify it. The plan's commit is from 20:46, the corrected plan's from 20:53 and the [pull request](https://github.com/CiroFeliu/ShogunAi/pull/331) was opened at 21:13, with 26 files touched, 500 lines added and 34 removed. The [archived change](https://github.com/CiroFeliu/ShogunAi/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) is in the repository with its four files, next to 211 others.
+The git history is public, you can verify it. The plan's commit is from 20:46, the corrected plan's from 20:53 and the [pull request](https://github.com/CiroFeliu/Taxilane/pull/331) was opened at 21:13, with 26 files touched, 500 lines added and 34 removed. The [archived change](https://github.com/CiroFeliu/Taxilane/tree/develop/openspec/changes/archive/2026-12-04-multirepo-pods-output) is in the repository with its four files, next to 211 others.
 
 Those 32 minutes are with my setup, which has been tuned for months. I don't know how long it takes someone who initializes it for the first time, and I'm not going to promise it's half an hour on the clock. What I do know is that my part was three decisions: that the two pieces didn't drift apart, how far to apply it and the go-ahead.
 

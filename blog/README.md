@@ -15,12 +15,12 @@ The slug is the folder name: lowercase kebab-case (`a-z`, `0-9`, single hyphens)
 
 ```yaml
 ---
-title: "Running agents in parallel with ShogunAi"
+title: "Running agents in parallel with Taxilane"
 date: 2026-11-03
 summary: "One or two sentences shown in the post list and the RSS feed."
 lang: en
 draft: true
-translationKey: shogun-parallel-agents
+translationKey: taxilane-parallel-agents
 tags: [kotlin, ai]
 ---
 ```
