@@ -7,6 +7,8 @@ translationKey: transparency-how-i-create-with-ai
 tags: [ia, agentes, blog]
 ---
 
+*Publiqué este post cuando el proyecto aún se llamaba ShogunAi. Ahora es Taxilane, y he puesto al día el nombre.*
+
 Este post empezó encima de una moto. Me muevo y viajo en moto con un intercomunicador Cardo, y en uno de esos viajes abrí una llamada de voz con Claude y le conté tres ideas. Esta era una de ellas. La discutimos un rato: si era buena idea, si tenía sentido, si la comunidad de LinkedIn se me iba a echar al cuello por automatizar un blog y me iban a decir «vaya mierda de blog hecho con IA». Al final le pedí que me lo dejara como borrador en el correo, porque no tenía las manos libres.
 
 Así que vamos con la transparencia total: cómo creo con IA, en el blog y en mis proyectos personales, qué parte pongo yo y qué parte pone la máquina.
@@ -23,7 +25,7 @@ La respuesta típica es que el iPhone no escribe el correo y Claude Code sí esc
 
 ¿Y cuál es mi 10 % con Claude Code? Cada día menos, porque cada día se puede delegar más. Pero marco mi línea editorial, la dirección que quiero seguir y, sobre todo, firmo con la responsabilidad. Si se cae producción y lo arregla Claude Code sin intervención humana, dejaría que firmara él. Firmo yo porque soy el que se va a comer el marrón.
 
-En ShogunAi, mi proyecto personal, que es público, se ve muy claro. Tengo un agente principal en bucle que sigue el flujo de desarrollo de software seguro. Primero analiza el roadmap, el código y qué sacamos en la última release y cuándo. Luego planifica: a lo mejor no conviene meter mucho cambio de golpe y es mejor sacar una versión pequeña con fixes y después una gran funcionalidad. Pasa por diseño, donde casi todo se resuelve con estándares y buenas prácticas, y solo intervengo yo cuando no hay estándar, cuando las dos opciones son buenas o cuando no hay consenso. Después lanza subagentes para implementar todo lo que no se pise, porque una de las últimas capacidades de ShogunAi es evaluar cuánto solapamiento van a tener dos agentes. Terminan, yo mergeo las pull requests y sigue. Es una sesión principal en bucle preguntándose «¿y ahora qué?» y subagentes haciendo el trabajo individual.
+En Taxilane, mi proyecto personal, que es público, se ve muy claro. Tengo un agente principal en bucle que sigue el flujo de desarrollo de software seguro. Primero analiza el roadmap, el código y qué sacamos en la última release y cuándo. Luego planifica: a lo mejor no conviene meter mucho cambio de golpe y es mejor sacar una versión pequeña con fixes y después una gran funcionalidad. Pasa por diseño, donde casi todo se resuelve con estándares y buenas prácticas, y solo intervengo yo cuando no hay estándar, cuando las dos opciones son buenas o cuando no hay consenso. Después lanza subagentes para implementar todo lo que no se pise, porque una de las últimas capacidades de Taxilane es evaluar cuánto solapamiento van a tener dos agentes. Terminan, yo mergeo las pull requests y sigue. Es una sesión principal en bucle preguntándose «¿y ahora qué?» y subagentes haciendo el trabajo individual.
 
 El roadmap está publicado, y en el 90 % he participado yo; el otro 10 % son sugerencias de Fable 5.2 que he aceptado: huecos, mejoras o funcionalidades. Los que implementan son Opus 5.5.
 
@@ -41,7 +43,7 @@ En el laboratorio me he cargado dos instalaciones de Linux del servidor. En una 
 
 A partir de ahí puse una frontera muy clara: lectura frente a escritura. El agente sigue teniendo su propia clave SSH en el servidor y lee lo que quiera, pero limitada a solo lectura, y los comandos de escritura los superviso yo. Y me estoy planteando virtualizar, para no tener que reinstalar desde copias físicas la próxima vez.
 
-Con ShogunAi ha habido bugs y metidas de gamba gordas. Y con este mismo blog hubo un rediseño en el que desaparecieron proyectos del portfolio.
+Con Taxilane ha habido bugs y metidas de gamba gordas. Y con este mismo blog hubo un rediseño en el que desaparecieron proyectos del portfolio.
 
 ## Cómo se hace este blog
 

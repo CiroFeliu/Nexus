@@ -7,6 +7,8 @@ translationKey: transparency-how-i-create-with-ai
 tags: [ai, agents, blog]
 ---
 
+*I published this post when the project was still called ShogunAi. It's Taxilane now, and I've updated the name.*
+
 This post started on a motorbike. I get around and travel by motorbike with a Cardo intercom, and on one of those trips I opened a voice call with Claude and told it three ideas. This was one of them. We discussed it for a while: whether it was a good idea, whether it made sense, whether the LinkedIn community would jump down my throat for automating a blog and tell me "what a crap blog, made with AI". In the end I asked it to leave it as a draft in my email, because I didn't have my hands free.
 
 So let's go with full transparency: how I create with AI, on the blog and in my personal projects, which part I bring and which part the machine brings.
@@ -23,7 +25,7 @@ The typical answer is that the iPhone doesn't write the email and Claude Code do
 
 And what's my 10% with Claude Code? Less every day, because every day more can be delegated. But I set my editorial line, the direction I want to follow and, above all, I sign with the responsibility. If production goes down and Claude Code fixes it with no human involved, I'd let it sign. I sign because I'm the one who's going to take the heat.
 
-In ShogunAi, my personal project, which is public, you can see it very clearly. I have a main agent in a loop that follows the secure software development flow. First it analyses the roadmap, the code and what we shipped in the last release and when. Then it plans: maybe it's better not to put in a lot of changes at once, and to ship a small version with fixes first and a big feature after. It goes through design, where almost everything is solved with standards and good practices, and I only step in when there's no standard, when both options are good or when there's no consensus. Then it launches subagents to implement everything that won't overlap, because one of ShogunAi's latest capabilities is estimating how much two agents are going to overlap. They finish, I merge the pull requests and it carries on. It's a main session in a loop asking itself "and now what?" and subagents doing the individual work.
+In Taxilane, my personal project, which is public, you can see it very clearly. I have a main agent in a loop that follows the secure software development flow. First it analyses the roadmap, the code and what we shipped in the last release and when. Then it plans: maybe it's better not to put in a lot of changes at once, and to ship a small version with fixes first and a big feature after. It goes through design, where almost everything is solved with standards and good practices, and I only step in when there's no standard, when both options are good or when there's no consensus. Then it launches subagents to implement everything that won't overlap, because one of Taxilane's latest capabilities is estimating how much two agents are going to overlap. They finish, I merge the pull requests and it carries on. It's a main session in a loop asking itself "and now what?" and subagents doing the individual work.
 
 The roadmap is published, and I've taken part in 90% of it; the other 10% are suggestions from Fable 5.2 that I accepted: gaps, improvements or features. The ones implementing are Opus 5.5.
 
@@ -41,7 +43,7 @@ In the lab I've wrecked two Linux installs on the server. In one I was tinkering
 
 From then on I drew a very clear line: read versus write. The agent still has its own SSH key on the server and reads whatever it wants, but limited to read-only, and I supervise the write commands. And I'm thinking about virtualising, so I don't have to reinstall from physical backups next time.
 
-With ShogunAi there have been bugs and some big blunders. And with this very blog there was a redesign in which projects disappeared from the portfolio.
+With Taxilane there have been bugs and some big blunders. And with this very blog there was a redesign in which projects disappeared from the portfolio.
 
 ## How this blog is made
 
