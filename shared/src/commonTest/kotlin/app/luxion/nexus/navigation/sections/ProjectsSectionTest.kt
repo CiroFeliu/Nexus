@@ -54,7 +54,7 @@ class ProjectsSectionTest {
 
     @Test
     fun featuredSectionContainsExactlyTheCuratedProjects() {
-        val expectedFeatured = setOf("Nexus", "ShogunAi", "DuoxMe", "Revieve", "HCB Paciente", "Zenith")
+        val expectedFeatured = setOf("Nexus", "Taxilane", "DuoxMe", "Revieve", "HCB Paciente", "Zenith")
         assertEquals(expectedFeatured, featuredProjectNames.toSet())
     }
 
@@ -124,5 +124,23 @@ class ProjectsSectionTest {
         val zenith = ProjectsSection.projects.single { it.content.getValue(Language.English).name == "Zenith" }
         assertEquals("https://cirofeliu.es/blog/an-fpv-drone-from-scratch/", zenith.linkFor(Language.English))
         assertEquals("https://cirofeliu.es/blog/un-dron-fpv-desde-cero/", zenith.linkFor(Language.Spanish))
+    }
+
+    @Test
+    fun taxilaneProjectLinksToItsWebsiteInEachLanguage() {
+        val taxilane = ProjectsSection.projects.single { it.content.getValue(Language.English).name == "Taxilane" }
+        assertEquals("Taxilane", taxilane.content.getValue(Language.Spanish).name)
+        Language.entries.forEach { language -> assertEquals("https://taxilane.dev", taxilane.linkFor(language)) }
+    }
+
+    @Test
+    fun noProjectOrBioStillUsesTheRetiredShogunAiName() {
+        val strings = Language.entries.flatMap { language ->
+            ProjectsSection.projects.flatMap { project ->
+                val content = project.content.getValue(language)
+                listOfNotNull(content.name, content.description, project.linkFor(language))
+            } + HeroAboutSection.content.getValue(language).bio
+        }
+        assertTrue(strings.none { "ShogunAi" in it }, "Retired name still present")
     }
 }
