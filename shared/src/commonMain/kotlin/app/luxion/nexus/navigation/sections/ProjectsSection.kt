@@ -105,20 +105,22 @@ object ProjectsSection {
             company = "Personal",
             content = mapOf(
                 Language.English to ProjectContent(
-                    name = "ShogunAi",
-                    description = "A desktop orchestrator that automates creating and managing " +
-                        "isolated Git worktrees for parallel task work, provisioning each one with " +
-                        "the local secrets it needs to build.",
+                    name = "Taxilane",
+                    description = "The environment layer for AI coding agents working in parallel on " +
+                        "one machine: every worktree gets its own ports, emulator or simulator and " +
+                        "bounded build resources, and a desktop control tower shows what each agent " +
+                        "is doing.",
                 ),
                 Language.Spanish to ProjectContent(
-                    name = "ShogunAi",
-                    description = "Un orquestador de escritorio que automatiza la creación y gestión " +
-                        "de Git worktrees aislados para trabajar en tareas en paralelo, aprovisionando " +
-                        "cada uno con los secretos locales que necesita para compilar.",
+                    name = "Taxilane",
+                    description = "La capa de entorno para agentes de IA que programan en paralelo en " +
+                        "una misma máquina: cada worktree tiene sus propios puertos, emulador o " +
+                        "simulador y recursos de compilación acotados, y una torre de control de " +
+                        "escritorio muestra qué hace cada agente.",
                 ),
             ),
-            techStack = listOf("Kotlin Multiplatform", "Desktop"),
-            link = "https://github.com/CiroFeliu/ShogunAi",
+            techStack = listOf("Kotlin Multiplatform", "Compose Multiplatform", "Desktop"),
+            link = "https://taxilane.dev",
             featured = true,
         ),
         Project(
