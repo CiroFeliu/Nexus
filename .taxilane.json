@@ -1,0 +1,8 @@
+{
+    "providers": {
+        "gradle": {},
+        "emulator": {},
+        "ios-simulator": {},
+        "xcode": {}
+    }
+}
