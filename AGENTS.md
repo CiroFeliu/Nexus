@@ -4,7 +4,7 @@ Style and process guidelines for AI agents working in this repository. **This is
 
 ## Project
 
-Nexus is Ciro Feliu's personal portfolio (product engineer building with AI agents in parallel, from spec to real device), built as a Kotlin Multiplatform + Compose Multiplatform SPA (package `app.luxion.nexus`). All four targets are in scope for v1 — `:webApp` (Kotlin/Wasm only for v1; a JS fallback for browsers without WasmGC is deferred to a later change), `:androidApp`, `:iosApp`, and `:desktopApp` — sharing UI/content/logic from `:shared` so the portfolio behaves consistently everywhere. Deployment is self-hosted on Ciro's own server under `cirofeliu.es` (not GitHub Pages): every push to `master` runs `.github/workflows/deploy.yml`, which tests, builds the Wasm distribution, rsyncs it to the server over a deploy-only SSH key restricted with `rrsync`, purges the Cloudflare zone's cache with a purge-only API token and checks that the live `webApp.js` and its `.wasm` files load. Only content-hashed files (the `.wasm` binaries) are cached long; everything else is served `no-cache`, so a deploy never leaves a stale `webApp.js` pointing at deleted binaries. The server side is Caddy in Docker behind a Cloudflare-proxied zone with an Origin Certificate (Full strict), and UFW only lets Cloudflare's IP ranges reach ports 80/443. The design rationale lives in the archived `automate-webapp-deployment` change; server-side operational details live in Ciro's private server docs, not in this repo.
+Nexus is Ciro Feliu's personal portfolio (product engineer building with AI agents in parallel, from spec to real device), built as a Kotlin Multiplatform + Compose Multiplatform SPA (package `app.luxion.nexus`). All four targets are in scope for v1 — `:webApp` (Kotlin/Wasm only for v1; a JS fallback for browsers without WasmGC is deferred to a later change), `:androidApp`, `:iosApp`, and `:desktopApp` — sharing UI/content/logic from `:shared` so the portfolio behaves consistently everywhere. Deployment is self-hosted on Ciro's own server under `cirofeliu.es` (not GitHub Pages): every pull request into `master` runs `.github/workflows/ci.yml` (tests and the Wasm production build), and every push to `master` runs `.github/workflows/deploy.yml`, which reuses `ci.yml` to test and build, then rsyncs the resulting distribution to the server over a deploy-only SSH key restricted with `rrsync`, purges the Cloudflare zone's cache with a purge-only API token and checks that the live `webApp.js` and its `.wasm` files load. Only content-hashed files (the `.wasm` binaries) are cached long; everything else is served `no-cache`, so a deploy never leaves a stale `webApp.js` pointing at deleted binaries. The server side is Caddy in Docker behind a Cloudflare-proxied zone with an Origin Certificate (Full strict), and UFW only lets Cloudflare's IP ranges reach ports 80/443. The design rationale lives in the archived `automate-webapp-deployment` change; server-side operational details live in Ciro's private server docs, not in this repo.
 
 `:webApp` is the priority target within v1 — it's the primary deliverable (what recruiters/visitors see); `:androidApp`, `:iosApp`, and `:desktopApp` exist to demonstrate multiplatform reach. When work isn't otherwise scoped, prioritize `:webApp` + `:shared`. Design tone is clean/technical/structured/modern.
 
@@ -49,7 +49,7 @@ Rules:
 - Keep each OpenSpec change scoped to one independently-shippable slice (one portfolio section, one cross-cutting concern like theming or navigation) so changes stay parallelizable and reviewable on their own.
 - If you're going to add an architecture explanation or a decision, it goes in the change's `design.md`, not in this file.
 - Use the `openspec` CLI (`openspec archive`, `openspec validate`, `openspec list`) for all OpenSpec operations — never hand-edit `openspec/specs/` or manually move folders under `openspec/changes/` to replicate what the CLI does. The CLI enforces rules (e.g. every spec needs a `## Purpose` section) that a manual merge can silently violate.
-- Sync with `develop` before archiving a change, and don't archive a change you don't own — archiving directly on `develop` outside a PR risks a second branch racing to archive the same change independently.
+- Sync with `master` before archiving a change, and don't archive a change you don't own — archiving directly on `master` outside a PR risks a second branch racing to archive the same change independently.
 
 ## Commands
 
@@ -64,4 +64,5 @@ Rules:
 ## Git
 
 - Commit messages are always in English.
-- Feature-branch PRs target `develop`, not `master`. `master` is reserved (releases).
+- Single-branch workflow: feature-branch PRs target `master` directly; there is no separate integration or release branch.
+- Every merge into `master` deploys to `cirofeliu.es`, so only merge a PR whose `CI` check (`.github/workflows/ci.yml`: `./gradlew test` plus the Wasm production build) has passed.

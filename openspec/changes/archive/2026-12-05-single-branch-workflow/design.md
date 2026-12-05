@@ -21,7 +21,9 @@
 
 **The deploy job needs no checkout.** After the refactor it only reads the downloaded artifact and secrets, so it doesn't check out the repository or set up Java/Gradle.
 
-**Artifact upload settings.** `retention-days: 1` (it only has to survive until the deploy job), `if-no-files-found: error` so an empty build fails loudly, and `include-hidden-files: true` so a dot-file in the distribution is never dropped silently. Source maps are uploaded too; the `rsync` step already excludes `*.map`, so the published output is unchanged.
+**Artifact upload settings.** `retention-days: 7` (long enough to re-run only the failed deploy job a few days later, e.g. after a Cloudflare hiccup), `if-no-files-found: error` so an empty build fails loudly, and `include-hidden-files: true` so a dot-file in the distribution is never dropped silently. Source maps are uploaded too; the `rsync` step already excludes `*.map`, so the published output is unchanged.
+
+**Deploy job only publishes `master`.** `workflow_dispatch` can be started from any ref; the deploy job runs only when the ref is `master`, so a manual run on a feature branch tests and builds it but never publishes an unmerged build.
 
 **Checkout without persisted credentials.** `ci.yml` uses `persist-credentials: false`, since no step pushes, and pull requests run untrusted code.
 
@@ -35,4 +37,4 @@
 
 ## Migration Plan
 
-Merge this PR into `master` (it also publishes what `develop` already holds, e.g. the ShogunAi link update). Then, by hand: retarget or close the Dependabot PRs on `develop`, delete `develop`. Rollback: revert the merge commit; the old single-job `deploy.yml` returns.
+Merge this PR into `master` (it also publishes what `develop` already holds, e.g. the ShogunAi link update). Then, by hand: close the Dependabot PRs on `develop` and let Dependabot open them again against `master` (or comment `@dependabot recreate`), rather than retargeting them, since changing a PR's base doesn't trigger the `CI` workflow; then delete `develop`. Rollback: revert the merge commit; the old single-job `deploy.yml` returns.
