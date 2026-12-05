@@ -72,6 +72,6 @@ If I started the project again now, I wouldn't lose as much time on the worktree
 
 ## How to try it
 
-The demo app is in [shogunai-demo-mobile](https://github.com/LuxionServer/shogunai-demo-mobile), with its three tasks and the `without-shogunai` branch to see the difference, and installing ShogunAi is covered in the [repository](https://github.com/LuxionServer/ShogunAi). If you work with Flutter there's a provider too.
+The demo app is in [shogunai-demo-mobile](https://github.com/CiroFeliu/shogunai-demo-mobile), with its three tasks and the `without-shogunai` branch to see the difference, and installing ShogunAi is covered in the [repository](https://github.com/CiroFeliu/ShogunAi). If you work with Flutter there's a provider too.
 
 I'm publishing this to stop developing in the dark. If you're a mobile developer and you have the same problems, try the tool and give me feedback.
