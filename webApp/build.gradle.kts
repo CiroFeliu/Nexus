@@ -25,6 +25,17 @@ val blogPostsDir = rootProject.layout.projectDirectory.dir("blog/posts")
 val blogFontsDir = rootProject.layout.projectDirectory.dir("shared/src/commonMain/composeResources/font")
 val blogOutputDir = layout.buildDirectory.dir("generated/blog")
 val includeBlogDrafts = providers.gradleProperty("blog.drafts").map(String::toBoolean).orElse(false)
+val analyticsToken = providers.environmentVariable("CF_WEB_ANALYTICS_TOKEN").map(String::trim).orElse("")
+val analyticsSnippet = analyticsToken.map { token ->
+    when {
+        token.isEmpty() -> ""
+        !token.matches(Regex("[A-Za-z0-9]+")) ->
+            throw GradleException("CF_WEB_ANALYTICS_TOKEN must contain only ASCII letters and digits")
+        else ->
+            "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" " +
+                "data-cf-beacon='{\"token\": \"$token\"}'></script>"
+    }
+}
 
 val generateBlog by tasks.registering(JavaExec::class) {
     group = "build"
@@ -34,12 +45,14 @@ val generateBlog by tasks.registering(JavaExec::class) {
     inputs.files(fileTree(blogPostsDir)).withPropertyName("posts").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files(fileTree(blogFontsDir)).withPropertyName("fonts").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.property("includeDrafts", includeBlogDrafts)
+    inputs.property("analyticsSnippet", analyticsSnippet)
     outputs.dir(blogOutputDir)
     args(
         "--posts", blogPostsDir.asFile.absolutePath,
         "--fonts", blogFontsDir.asFile.absolutePath,
         "--output", blogOutputDir.get().asFile.absolutePath,
         "--include-drafts", includeBlogDrafts.get().toString(),
+        "--analytics-token", analyticsToken.get(),
     )
 }
 
@@ -63,6 +76,19 @@ kotlin {
         }
         webMain {
             resources.srcDir(generateBlog)
+        }
+    }
+}
+
+listOf("wasmJsProcessResources", "jsProcessResources").forEach { taskName ->
+    tasks.named<ProcessResources>(taskName) {
+        val snippet = analyticsSnippet
+        inputs.property("analyticsSnippet", snippet)
+        filesMatching("index.html") {
+            filter { line ->
+                val html = snippet.get()
+                if (html.isEmpty()) line else line.replace("</body>", "    $html\n</body>")
+            }
         }
     }
 }

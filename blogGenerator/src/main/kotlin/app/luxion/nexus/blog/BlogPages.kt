@@ -8,7 +8,12 @@ private const val AUTHOR = "Ciro Feliu"
 
 private val VERSION_LINK_ORDER = listOf(PostLanguage.Spanish, PostLanguage.English)
 
-class BlogPages(private val catalog: BlogCatalog, baseUrl: String) {
+class BlogPages(
+    private val catalog: BlogCatalog,
+    baseUrl: String,
+    analyticsToken: String? = null,
+) {
+    private val analyticsToken = parseAnalyticsToken(analyticsToken)
     private val baseUrl = baseUrl.trimEnd('/')
     val blogUrl: String get() = "$baseUrl/blog/"
 
@@ -181,6 +186,7 @@ class BlogPages(private val catalog: BlogCatalog, baseUrl: String) {
         append("<a href=\"/\">$AUTHOR</a>")
         append("<a href=\"/blog/feed.xml\">RSS</a>")
         append("</div></footer>\n")
+        analyticsToken?.let { append(analyticsSnippet(it)).append("\n") }
         append("</body>\n")
         append("</html>\n")
     }

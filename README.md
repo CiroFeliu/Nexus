@@ -61,7 +61,9 @@ Merging to `master` publishes the web app automatically via [`.github/workflows/
 2. `./gradlew :webApp:wasmJsBrowserDistribution`
 3. `rsync --delete` of `webApp/build/dist/wasmJs/productionExecutable/` (source maps excluded) to the server. Changed files are moved into place together at the end of the transfer and obsolete ones are deleted only afterwards, so a visitor never gets a `webApp.js` whose `.wasm` files are gone.
 4. Purge of the whole Cloudflare cache of the `cirofeliu.es` zone.
-5. Check of the live site: `webApp.js` must be served with `Cache-Control: no-cache` and every `.wasm` it references must load.
+5. Check of the live site: `webApp.js` must be served with `Cache-Control: no-cache` and every `.wasm` it references must load; when the build carries the analytics snippet, `/` and `/blog/` must load the beacon.
+
+Visits are counted with Cloudflare Web Analytics. The build reads the site token from the `CF_WEB_ANALYTICS_TOKEN` environment variable and adds Cloudflare's snippet before `</body>` of `index.html` and of every blog page; without it, the build emits no snippet. The token is never committed, and it is meant to be set only in CI: exported locally, it would also add the snippet to the development server and count local visits.
 
 The server sends `Cache-Control: public, max-age=31536000, immutable` for the `.wasm` files, whose names are content hashes, and `Cache-Control: no-cache` for everything else (HTML, `webApp.js`, stylesheets, resources, the blog), and Cloudflare is set to respect those headers. Only content-hashed files may be cached long.
 
@@ -74,6 +76,7 @@ The workflow can also be triggered manually from the Actions tab (`workflow_disp
 | `NEXUS_DEPLOY_HOST` / `NEXUS_DEPLOY_PORT` / `NEXUS_DEPLOY_USER` | SSH connection details |
 | `NEXUS_CLOUDFLARE_PURGE_TOKEN` | Cloudflare API token limited to cache purge on the `cirofeliu.es` zone |
 | `NEXUS_CLOUDFLARE_ZONE_ID` | Identifier of the `cirofeliu.es` zone |
+| `CF_WEB_ANALYTICS_TOKEN` | Optional. Site token of Cloudflare Web Analytics' JS snippet; it must be a repository secret, not a `production` environment one |
 
 The deploy key can only write into the site directory on the server (`rrsync -wo`); it cannot open a shell, read files, or forward ports. To roll back, revert the offending commit on `master` — the workflow redeploys the previous build.
 
