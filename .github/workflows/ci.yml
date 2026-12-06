@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [master]
   workflow_call:
+    secrets:
+      CF_WEB_ANALYTICS_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -27,6 +30,8 @@ jobs:
         run: ./gradlew test
 
       - name: Build Wasm distribution
+        env:
+          CF_WEB_ANALYTICS_TOKEN: ${{ secrets.CF_WEB_ANALYTICS_TOKEN }}
         run: ./gradlew :webApp:wasmJsBrowserDistribution
 
       - uses: actions/upload-artifact@v7

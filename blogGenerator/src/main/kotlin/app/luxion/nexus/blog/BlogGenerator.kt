@@ -17,6 +17,7 @@ data class BlogConfig(
     val outputDir: Path,
     val baseUrl: String = "https://cirofeliu.es",
     val includeDrafts: Boolean = false,
+    val analyticsToken: String? = null,
 )
 
 private const val STYLESHEET_RESOURCE = "/blog/blog.css"
@@ -40,7 +41,7 @@ fun loadPosts(postsDir: Path): List<Post> {
 
 fun generateBlog(config: BlogConfig) {
     val catalog = BlogCatalog.of(loadPosts(config.postsDir), config.includeDrafts)
-    val pages = BlogPages(catalog, config.baseUrl)
+    val pages = BlogPages(catalog, config.baseUrl, config.analyticsToken)
     val blogDir = config.outputDir.resolve("blog")
     deleteRecursively(config.outputDir)
     blogDir.createDirectories()

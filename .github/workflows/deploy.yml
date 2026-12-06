@@ -15,6 +15,8 @@ permissions:
 jobs:
   build:
     uses: ./.github/workflows/ci.yml
+    secrets:
+      CF_WEB_ANALYTICS_TOKEN: ${{ secrets.CF_WEB_ANALYTICS_TOKEN }}
 
   deploy:
     needs: build
@@ -89,6 +91,21 @@ jobs:
               failed=1
             fi
           done
+          if grep -q 'static.cloudflareinsights.com/beacon.min.js' webApp/build/dist/wasmJs/productionExecutable/index.html; then
+            for page in / /blog/; do
+              if ! page_html=$(curl -sS --fail --retry 3 "$SITE_URL$page"); then
+                echo "::error::$page could not be fetched"
+                failed=1
+              elif grep -q 'static.cloudflareinsights.com/beacon.min.js' <<<"$page_html"; then
+                echo "$page: analytics beacon present"
+              else
+                echo "::error::$page does not load the Cloudflare Web Analytics beacon"
+                failed=1
+              fi
+            done
+          else
+            echo "Build has no analytics snippet; beacon check skipped"
+          fi
           exit "$failed"
 
       - name: Remove SSH key
