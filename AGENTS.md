@@ -45,7 +45,7 @@ Before every commit, review `git diff --staged` for the above, stage explicit pa
 
 Rules:
 
-- Non-trivial changes are planned with OpenSpec (`/opsx:propose` → `/opsx:apply` → `/opsx:archive`) before being implemented. This lets multiple agents pick up independent changes in parallel without stepping on each other.
+- Non-trivial changes are planned with OpenSpec (`/openspec-propose` → `/openspec-apply-change` → `/openspec-archive-change`) before being implemented. This lets multiple agents pick up independent changes in parallel without stepping on each other.
 - Keep each OpenSpec change scoped to one independently-shippable slice (one portfolio section, one cross-cutting concern like theming or navigation) so changes stay parallelizable and reviewable on their own.
 - If you're going to add an architecture explanation or a decision, it goes in the change's `design.md`, not in this file.
 - Use the `openspec` CLI (`openspec archive`, `openspec validate`, `openspec list`) for all OpenSpec operations — never hand-edit `openspec/specs/` or manually move folders under `openspec/changes/` to replicate what the CLI does. The CLI enforces rules (e.g. every spec needs a `## Purpose` section) that a manual merge can silently violate.
