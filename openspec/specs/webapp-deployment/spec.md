@@ -32,7 +32,7 @@ The system SHALL run the project's test suite as part of the deploy workflow and
 - **THEN** the workflow transfers the new build output to the server, replacing the previously published version
 
 ### Requirement: Deploy credential is scoped to a single writable path
-The system SHALL use a dedicated SSH key for deployment, distinct from any other credential (including the existing read-only exploration key and any personal key), authorized server-side only to write to the one directory the deploy targets.
+The system SHALL use a dedicated SSH key for deployment, distinct from any other credential, authorized server-side only to write to the one directory the deploy targets.
 
 #### Scenario: Deploy key used for anything else
 - **WHEN** the deploy SSH key is presented for any command other than the deploy transfer to its designated path
@@ -43,7 +43,7 @@ The system SHALL serve the published `wasmJs` static output at `https://cirofeli
 
 #### Scenario: Visitor loads the site
 - **WHEN** a visitor navigates to `https://cirofeliu.es`
-- **THEN** they receive the current published build over a valid TLS connection, with the standard security headers already used on the server's other domains
+- **THEN** they receive the current published build over a valid TLS connection, with the standard security headers
 
 ### Requirement: www subdomain redirects to the root domain
 The system SHALL redirect `https://www.cirofeliu.es` to `https://cirofeliu.es`, never serving content directly from the `www` host.

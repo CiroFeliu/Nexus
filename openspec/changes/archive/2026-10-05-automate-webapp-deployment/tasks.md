@@ -1,23 +1,23 @@
 ## 1. Cloudflare & DNS setup (manual, one-time)
 
-- [x] 1.1 Add `cirofeliu.es` as a new zone in Cloudflare (separate from Ciro's other existing zone); point the domain's nameservers at Cloudflare
+- [x] 1.1 Add `cirofeliu.es` as a new zone in Cloudflare; point the domain's nameservers at Cloudflare
 - [x] 1.2 Create proxied (orange-cloud) A records for `cirofeliu.es` and `www.cirofeliu.es`, pointing at the server's current public IP
 - [x] 1.3 Generate a Cloudflare Origin Certificate for `cirofeliu.es` + `www.cirofeliu.es`; set the zone's SSL/TLS mode to Full (strict)
-- [x] 1.4 Create a second DDNS script/service/timer for the `cirofeliu.es` zone (own `CF_ZONE_ID`, `proxied:true`) — the existing DDNS script only covers Ciro's other domain's subdomains under a different zone ID
+- [x] 1.4 Set up a dynamic-DNS job for the `cirofeliu.es` zone (proxied records)
 
 ## 2. Server-side hosting setup (manual, one-time)
 
-- [x] 2.1 Create a new `docker-compose.yml` and `Caddyfile` on the server, reusing the existing reverse-proxy example's security-header block
+- [x] 2.1 Create a new `docker-compose.yml` and `Caddyfile` on the server, with the standard security-header block
 - [x] 2.2 Configure the Caddyfile: `cirofeliu.es` serves the deploy target directory as static root with the standard security headers (HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy); `www.cirofeliu.es` 301-redirects to `cirofeliu.es`; both use the Cloudflare Origin Certificate (no Caddy automatic HTTPS)
 - [x] 2.3 `docker compose up -d` and verify Caddy starts cleanly
-- [x] 2.4 Restrict 80/443 in UFW to Cloudflare's published IP ranges only (not `allow from any`) — the server's other DNS-only records already expose its real IP, so this is the actual boundary protecting `cirofeliu.es`
+- [x] 2.4 Restrict 80/443 in the firewall to Cloudflare's published IP ranges only (not `allow from any`) — this is the actual boundary protecting the origin
 - [x] 2.5 Verify `https://cirofeliu.es` and `https://www.cirofeliu.es` resolve, redirect correctly, and present a valid TLS handshake, before wiring up CI
-- [x] 2.6 Verify a direct request to the server's IP on 80/443 (bypassing Cloudflare) is dropped, confirming the UFW allow-list actually works
+- [x] 2.6 Verify a direct request to the server's IP on 80/443 (bypassing Cloudflare) is dropped, confirming the allow-list actually works
 
 ## 3. Deploy credential
 
-- [x] 3.1 Generate a new, dedicated deploy-only SSH key pair — never reuse the read-only exploration key or Ciro's personal key
-- [x] 3.2 Install the public half in the server's `authorized_keys`, restricted via a forced `command=` running `rrsync` (write-only, locked to the deploy target directory) — not a hand-rolled `rsync --server` wrapper
+- [x] 3.1 Generate a new, dedicated deploy-only SSH key pair — never reuse any other key
+- [x] 3.2 Install the public half on the server, restricted to write-only transfers into the deploy target directory with rsync's own restricted mode — not a hand-rolled wrapper
 - [x] 3.3 Verify the key can rsync into the deploy directory and is rejected for anything else (interactive shell, other paths, other commands)
 - [x] 3.4 Add the private half as a GitHub Actions encrypted secret (e.g. `NEXUS_DEPLOY_SSH_KEY`), plus host/user/path as secrets or workflow env vars
 
@@ -39,4 +39,4 @@
 ## 6. Docs
 
 - [x] 6.1 Confirm `AGENTS.md`'s Project section deployment note matches the final shipped setup
-- [x] 6.2 Document the new deploy-only SSH key's existence and scope in `~/AGENTS.md` (private, not this repo), alongside the read-only exploration key, so future sessions know both exist and what each is for
+- [x] 6.2 Document the new deploy-only SSH key's existence and scope privately (not in this repo), so future sessions know it exists and what it is for
