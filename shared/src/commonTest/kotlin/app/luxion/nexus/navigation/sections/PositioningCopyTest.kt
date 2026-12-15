@@ -11,7 +11,7 @@ class PositioningCopyTest {
 
     private val retiredTitles = listOf("Architect", "Arquitecto", "Senior Developer", "Desarrollador Senior")
 
-    private val freelance = entries.single { it.company == "Freelance" }
+    private val freelance = entries.single { it.company == "Freelance" && it.end == null }
 
     @Test
     fun heroStatesTheHeadlineInEnglish() {
@@ -43,11 +43,11 @@ class PositioningCopyTest {
     }
 
     @Test
-    fun noRetiredTitleRemainsInHeroExperienceOrDocumentTitle() {
+    fun noRetiredTitleRemainsInHeroCurrentExperienceOrDocumentTitle() {
         val strings = Language.entries.flatMap { language ->
             val hero = HeroAboutSection.content.getValue(language)
             listOf(hero.role, hero.intro, hero.bio, documentTitle(language)) +
-                entries.flatMap { entry -> entry.content.getValue(language).let { listOf(it.role, it.description) } }
+                entries.filter { it.end == null }.flatMap { entry -> entry.content.getValue(language).let { listOf(it.role, it.description) } }
         }
         val offending = strings.filter { text -> retiredTitles.any { it in text } }
         assertTrue(offending.isEmpty(), "Retired titles still present: $offending")

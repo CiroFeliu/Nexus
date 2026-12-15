@@ -8,7 +8,7 @@ The FERMAX entry in the Experience section says little about the role, and the f
 
 - FERMAX: new description in English and Spanish. Role, company and dates stay the same.
 - Freelance split in two entries:
-  - "Contract engineer for AI-first product teams", from March 2026 to the present, with the current description.
+  - "Contract engineer for AI-first product teams", from March 2026 to the present. Its description keeps the first sentence and now says it runs alongside the full-time role, instead of the line about preferring one or two clients.
   - "Mobile Systems Architect" / "Arquitecto de Sistemas Móviles", from August 2024 to February 2026, with the description the web had before the positioning update.
 - Order: the current main employment goes first; every other entry follows from most recent to oldest.
 - The CV export picks up the same entries, since it reads them from the Experience content.

@@ -73,11 +73,17 @@ internal val entries = listOf(
         content = mapOf(
             Language.English to ExperienceContent(
                 role = "Senior Mobile Developer",
-                description = "I own mobile development at FERMAX and coordinate the mobile team.",
+                description = "I joined to bring mobile development in-house from a subcontractor, and today " +
+                    "I coordinate our own team of three. I own Android on DuoxMe, the video door entry app " +
+                    "with over 100,000 downloads on Google Play, and I'm driving the team's move to " +
+                    "building with AI agents in parallel.",
             ),
             Language.Spanish to ExperienceContent(
                 role = "Desarrollador Móvil Senior",
-                description = "Soy responsable del desarrollo móvil en FERMAX y coordino al equipo móvil.",
+                description = "Entré para internalizar el desarrollo móvil, que llevaba una subcontrata, y hoy " +
+                    "coordino un equipo propio de tres personas. Llevo Android en DuoxMe, la app de " +
+                    "videoportero con más de 100.000 descargas en Google Play, e impulso que el equipo " +
+                    "desarrolle con agentes de IA en paralelo.",
             ),
         ),
         company = "FERMAX",
@@ -88,19 +94,35 @@ internal val entries = listOf(
             Language.English to ExperienceContent(
                 role = FREELANCE_ROLE,
                 description = "I join product teams that build with AI agents and deliver features end to " +
-                    "end: spec, implementation verified with tests, and deployment. I prefer long-term " +
-                    "relationships with one or two clients over many small projects.",
+                    "end: spec, implementation verified with tests, and deployment. I do it alongside my " +
+                    "full-time role.",
             ),
             Language.Spanish to ExperienceContent(
                 role = FREELANCE_ROLE,
                 description = "Me integro en equipos de producto que trabajan con agentes de IA y entrego " +
                     "funcionalidad de principio a fin: spec, implementación verificada con tests y " +
-                    "despliegue. Busco relaciones largas con uno o dos clientes antes que muchos proyectos " +
-                    "pequeños.",
+                    "despliegue. Lo compagino con mi empleo a tiempo completo.",
+            ),
+        ),
+        company = "Freelance",
+        start = YearMonth(2026, 3),
+    ),
+    ExperienceEntry(
+        content = mapOf(
+            Language.English to ExperienceContent(
+                role = "Mobile Systems Architect",
+                description = "I deliver mobile projects for external clients on a freelance basis, " +
+                    "alongside my full-time role.",
+            ),
+            Language.Spanish to ExperienceContent(
+                role = "Arquitecto de Sistemas Móviles",
+                description = "Desarrollo proyectos móviles para clientes externos como freelance, " +
+                    "compaginándolo con mi empleo a tiempo completo.",
             ),
         ),
         company = "Freelance",
         start = YearMonth(2024, 8),
+        end = YearMonth(2026, 2),
     ),
     ExperienceEntry(
         content = mapOf(
