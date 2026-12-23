@@ -36,7 +36,7 @@ class ContactSectionTest {
     @Test
     fun linksCoverEmailLinkedInAndGitHub() {
         assertEquals(
-            listOf("mailto:$emailAddress", "https://www.linkedin.com/in/ricardo-ciro-a43594190/", "https://github.com/CiroFeliu"),
+            listOf("mailto:$emailAddress", "https://www.linkedin.com/in/ciro-feliu-a43594190/", "https://github.com/CiroFeliu"),
             ContactSection.links.map { it.url },
         )
     }

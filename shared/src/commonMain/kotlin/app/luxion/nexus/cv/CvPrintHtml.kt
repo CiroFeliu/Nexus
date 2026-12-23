@@ -25,20 +25,20 @@ private fun CvContent.toPrintHtml(): String = buildString {
     appendParagraph(role, cssClass = "cv-role")
     appendParagraph(bio)
 
-    appendHeading("Skills", level = 2)
+    appendHeading(headings.skills, level = 2)
     skillCategories.forEach { category ->
         appendHeading(category.label, level = 3)
         appendParagraph(category.skills.joinToString(", "))
     }
 
-    appendHeading("Experience", level = 2)
+    appendHeading(headings.experience, level = 2)
     experience.forEach { entry ->
         appendHeading("${entry.role}, ${entry.company}", level = 3)
         appendParagraph(entry.dateRange, cssClass = "cv-meta")
         appendParagraph(entry.description)
     }
 
-    appendHeading("Projects", level = 2)
+    appendHeading(headings.projects, level = 2)
     projects.forEach { project ->
         appendHeading("${project.name}, ${project.company}", level = 3)
         appendParagraph(project.description)
@@ -51,10 +51,10 @@ private fun CvContent.toPrintHtml(): String = buildString {
         }
     }
 
-    appendHeading("Contact", level = 2)
+    appendHeading(headings.contact, level = 2)
     append("<ul>")
     contactLinks.forEach { link ->
-        append("<li>").append(link.label.escapeHtml()).append(": ").append(link.url.escapeHtml()).append("</li>")
+        append("<li>").append(link.label.escapeHtml()).append(": ").append(link.address.escapeHtml()).append("</li>")
     }
     append("</ul>")
 }

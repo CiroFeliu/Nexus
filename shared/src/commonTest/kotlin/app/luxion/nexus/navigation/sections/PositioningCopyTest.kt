@@ -9,28 +9,28 @@ import kotlin.test.assertTrue
 
 class PositioningCopyTest {
 
-    private val retiredTitles = listOf("Architect", "Arquitecto", "Senior Developer", "Desarrollador Senior")
+    private val retiredTitles = listOf("Architect", "Arquitecto", "Senior Developer", "Desarrollador Senior", "Product engineer", "Ingeniero de producto")
 
     private val freelance = entries.single { it.company == "Freelance" && it.end == null }
 
     @Test
     fun heroStatesTheHeadlineInEnglish() {
         val english = HeroAboutSection.content.getValue(Language.English)
-        assertEquals("Product engineer", english.role)
-        assertEquals("I build with AI agents in parallel, from spec to real device.", english.intro)
+        assertEquals("Mobile Tech Lead", english.role)
+        assertEquals("I build with AI agents in parallel and teach my team to do the same, from spec to real device.", english.intro)
     }
 
     @Test
     fun heroStatesTheHeadlineInSpanish() {
         val spanish = HeroAboutSection.content.getValue(Language.Spanish)
-        assertEquals("Ingeniero de producto", spanish.role)
-        assertEquals("Desarrollo con agentes de IA en paralelo, de la spec al dispositivo real.", spanish.intro)
+        assertEquals("Mobile Tech Lead", spanish.role)
+        assertEquals("Desarrollo con agentes de IA en paralelo, y enseño a mi equipo a hacerlo, de la spec al dispositivo real.", spanish.intro)
     }
 
     @Test
-    fun documentTitleUsesTheProductEngineerTitle() {
-        assertEquals("Ciro Feliu · Product engineer", documentTitle(Language.English))
-        assertEquals("Ciro Feliu · Ingeniero de producto", documentTitle(Language.Spanish))
+    fun documentTitleUsesTheTechLeadTitle() {
+        assertEquals("Ciro Feliu · Mobile Tech Lead", documentTitle(Language.English))
+        assertEquals("Ciro Feliu · Mobile Tech Lead", documentTitle(Language.Spanish))
     }
 
     @Test

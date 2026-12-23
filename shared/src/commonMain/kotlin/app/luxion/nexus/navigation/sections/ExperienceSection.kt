@@ -66,28 +66,46 @@ internal data class ExperienceEntry(
     fun dateRange(language: Language): String = formatDateRange(start, end, language)
 }
 
+private const val TECH_LEAD_ROLE = "Mobile Tech Lead"
 private const val FREELANCE_ROLE = "Contract engineer for AI-first product teams"
 
 internal val entries = listOf(
     ExperienceEntry(
         content = mapOf(
             Language.English to ExperienceContent(
+                role = TECH_LEAD_ROLE,
+                description = "I lead our in-house mobile team of three and teach it to build with AI agents in " +
+                    "parallel. I still own Android on DuoxMe, the video door entry app with over 100,000 " +
+                    "downloads on Google Play.",
+            ),
+            Language.Spanish to ExperienceContent(
+                role = TECH_LEAD_ROLE,
+                description = "Lidero el equipo móvil propio, de tres personas, y le enseño a desarrollar con " +
+                    "agentes de IA en paralelo. Sigo llevando Android en DuoxMe, la app de videoportero " +
+                    "con más de 100.000 descargas en Google Play.",
+            ),
+        ),
+        company = "FERMAX",
+        start = YearMonth(2026, 12),
+    ),
+    ExperienceEntry(
+        content = mapOf(
+            Language.English to ExperienceContent(
                 role = "Senior Mobile Developer",
-                description = "I joined to bring mobile development in-house from a subcontractor, and today " +
-                    "I coordinate our own team of three. I own Android on DuoxMe, the video door entry app " +
-                    "with over 100,000 downloads on Google Play, and I'm driving the team's move to " +
-                    "building with AI agents in parallel.",
+                description = "I joined to bring mobile development in-house from a subcontractor and ended up " +
+                    "coordinating our own team of three. I owned Android on DuoxMe and started the team's " +
+                    "move to building with AI agents in parallel.",
             ),
             Language.Spanish to ExperienceContent(
                 role = "Desarrollador Móvil Senior",
-                description = "Entré para internalizar el desarrollo móvil, que llevaba una subcontrata, y hoy " +
-                    "coordino un equipo propio de tres personas. Llevo Android en DuoxMe, la app de " +
-                    "videoportero con más de 100.000 descargas en Google Play, e impulso que el equipo " +
-                    "desarrolle con agentes de IA en paralelo.",
+                description = "Entré para internalizar el desarrollo móvil, que llevaba una subcontrata, y acabé " +
+                    "coordinando un equipo propio de tres personas. Llevé Android en DuoxMe e impulsé que " +
+                    "el equipo empezara a desarrollar con agentes de IA en paralelo.",
             ),
         ),
         company = "FERMAX",
         start = YearMonth(2025, 2),
+        end = YearMonth(2026, 12),
     ),
     ExperienceEntry(
         content = mapOf(

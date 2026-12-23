@@ -9,7 +9,9 @@ import app.luxion.nexus.navigation.sections.entries
 import app.luxion.nexus.navigation.sections.skillCategories
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 class CvContentProviderTest {
 
@@ -41,7 +43,32 @@ class CvContentProviderTest {
 
         assertEquals(english.name, spanish.name)
         assertEquals(english.experience.map { it.company }, spanish.experience.map { it.company })
-        assertNotEquals(english.role, spanish.role)
+        assertNotEquals(english.experience.map { it.role }, spanish.experience.map { it.role })
         assertNotEquals(english.bio, spanish.bio)
+    }
+
+    @Test
+    fun printsSectionHeadingsInTheActiveLanguage() {
+        val expectedHeadings = mapOf(
+            Language.English to listOf("Skills", "Experience", "Projects", "Contact"),
+            Language.Spanish to listOf("Habilidades", "Experiencia", "Proyectos", "Contacto"),
+        )
+
+        expectedHeadings.forEach { (language, expected) ->
+            val document = buildCvContent(language).toPrintDocument()
+            val headings = Regex("<h2>(.*?)</h2>").findAll(document).map { it.groupValues[1] }.toList()
+
+            assertEquals(expected, headings)
+        }
+    }
+
+    @Test
+    fun showsTheEmailAsAPlainAddress() {
+        Language.entries.forEach { language ->
+            val content = buildCvContent(language)
+
+            assertTrue(content.contactLinks.any { it.address.matches(Regex("[^:@/]+@[^:@/]+")) })
+            assertFalse("mailto:" in content.toPrintDocument())
+        }
     }
 }

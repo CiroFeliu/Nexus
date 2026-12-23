@@ -14,11 +14,11 @@ The Hero/About section SHALL display Ciro's name, a short role title and an intr
 
 #### Scenario: Hero states the headline in English
 - **WHEN** the Hero/About section renders in English
-- **THEN** the role title reads "Product engineer" and the intro reads "I build with AI agents in parallel, from spec to real device."
+- **THEN** the role title reads "Mobile Tech Lead" and the intro reads "I build with AI agents in parallel and teach my team to do the same, from spec to real device."
 
 #### Scenario: Hero states the headline in Spanish
 - **WHEN** the Hero/About section renders in Spanish
-- **THEN** the role title reads "Ingeniero de producto" and the intro reads "Desarrollo con agentes de IA en paralelo, de la spec al dispositivo real."
+- **THEN** the role title reads "Mobile Tech Lead" and the intro reads "Desarrollo con agentes de IA en paralelo, y enseño a mi equipo a hacerlo, de la spec al dispositivo real."
 
 #### Scenario: CV uses the full bio
 - **WHEN** the CV is exported in either language

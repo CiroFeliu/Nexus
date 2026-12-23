@@ -78,7 +78,7 @@ object ContactSection {
     )
     private val linkedInLink = ContactLink(
         mapOf(Language.English to "LinkedIn", Language.Spanish to "LinkedIn"),
-        "https://www.linkedin.com/in/ricardo-ciro-a43594190/",
+        "https://www.linkedin.com/in/ciro-feliu-a43594190/",
     )
     private val gitHubLink = ContactLink(
         mapOf(Language.English to "GitHub", Language.Spanish to "GitHub"),

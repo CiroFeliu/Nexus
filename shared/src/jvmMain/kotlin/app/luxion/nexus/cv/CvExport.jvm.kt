@@ -54,20 +54,20 @@ private class CvPageWriter(private val document: PDDocument) {
         drawLine(content.role, subheadingFont, 13f, gapAfter = 10f)
         drawWrapped(content.bio, bodyFont, 11f, gapAfter = 14f)
 
-        drawLine("Skills", headingFont, 15f, gapAfter = 8f)
+        drawLine(content.headings.skills, headingFont, 15f, gapAfter = 8f)
         content.skillCategories.forEach { category ->
             drawLine(category.label, subheadingFont, 12f, gapAfter = 2f)
             drawWrapped(category.skills.joinToString(", "), bodyFont, 11f, gapAfter = 8f)
         }
 
-        drawLine("Experience", headingFont, 15f, gapAfter = 8f)
+        drawLine(content.headings.experience, headingFont, 15f, gapAfter = 8f)
         content.experience.forEach { entry ->
             drawLine("${entry.role}, ${entry.company}", subheadingFont, 12f, gapAfter = 2f)
             drawLine(entry.dateRange, metaFont, 10f, gapAfter = 2f)
             drawWrapped(entry.description, bodyFont, 11f, gapAfter = 10f)
         }
 
-        drawLine("Projects", headingFont, 15f, gapAfter = 8f)
+        drawLine(content.headings.projects, headingFont, 15f, gapAfter = 8f)
         content.projects.forEach { project ->
             drawLine("${project.name}, ${project.company}", subheadingFont, 12f, gapAfter = 2f)
             drawWrapped(project.description, bodyFont, 11f, gapAfter = 2f)
@@ -80,9 +80,9 @@ private class CvPageWriter(private val document: PDDocument) {
             }
         }
 
-        drawLine("Contact", headingFont, 15f, gapAfter = 8f)
+        drawLine(content.headings.contact, headingFont, 15f, gapAfter = 8f)
         content.contactLinks.forEach { link ->
-            drawLine("${link.label}: ${link.url}", bodyFont, 11f, gapAfter = 2f)
+            drawLine("${link.label}: ${link.address}", bodyFont, 11f, gapAfter = 2f)
         }
     }
 
