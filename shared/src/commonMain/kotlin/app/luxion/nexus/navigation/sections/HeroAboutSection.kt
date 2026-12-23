@@ -61,19 +61,19 @@ object HeroAboutSection {
     internal val content = mapOf(
         Language.English to HeroAboutContent(
             name = "Ciro Feliu",
-            role = "Product engineer",
-            intro = "I build with AI agents in parallel, from spec to real device.",
-            bio = "I've spent seven years building mobile apps, lately at a hardware company with devices " +
-                "and firmware next to me. Today I build with AI agents in parallel: specs before code, " +
+            role = "Mobile Tech Lead",
+            intro = "I build with AI agents in parallel and teach my team to do the same, from spec to real device.",
+            bio = "I've spent seven years building mobile apps, lately at a hardware company, where I'm " +
+                "now Mobile Tech Lead. Today I build with AI agents in parallel: specs before code, " +
                 "tests alongside it and one worktree per change, all run with Taxilane, a tool I built " +
                 "for exactly that. On my blog I publish what I measure along the way.",
         ),
         Language.Spanish to HeroAboutContent(
             name = "Ciro Feliu",
-            role = "Ingeniero de producto",
-            intro = "Desarrollo con agentes de IA en paralelo, de la spec al dispositivo real.",
-            bio = "Llevo siete años construyendo apps móviles, los últimos en una empresa de hardware, con " +
-                "dispositivos y firmware al lado. Hoy desarrollo con agentes de IA en paralelo: specs antes " +
+            role = "Mobile Tech Lead",
+            intro = "Desarrollo con agentes de IA en paralelo, y enseño a mi equipo a hacerlo, de la spec al dispositivo real.",
+            bio = "Llevo siete años construyendo apps móviles, los últimos en una empresa de hardware, donde " +
+                "hoy soy Mobile Tech Lead. Hoy desarrollo con agentes de IA en paralelo: specs antes " +
                 "que código, tests a la par y un worktree por cambio, todo operado con Taxilane, una " +
                 "herramienta que he construido para eso. En el blog publico lo que mido por el camino.",
         ),

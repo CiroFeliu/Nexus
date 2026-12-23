@@ -58,20 +58,20 @@ private class CvPageWriter(private val context: UIGraphicsPDFRendererContext) {
         drawLine(content.role, subheadingFont, gapAfter = 10.0)
         drawWrapped(content.bio, bodyFont, gapAfter = 14.0)
 
-        drawLine("Skills", headingFont, gapAfter = 8.0)
+        drawLine(content.headings.skills, headingFont, gapAfter = 8.0)
         content.skillCategories.forEach { category ->
             drawLine(category.label, subheadingFont, gapAfter = 2.0)
             drawWrapped(category.skills.joinToString(", "), bodyFont, gapAfter = 8.0)
         }
 
-        drawLine("Experience", headingFont, gapAfter = 8.0)
+        drawLine(content.headings.experience, headingFont, gapAfter = 8.0)
         content.experience.forEach { entry ->
             drawLine("${entry.role}, ${entry.company}", subheadingFont, gapAfter = 2.0)
             drawLine(entry.dateRange, metaFont, gapAfter = 2.0)
             drawWrapped(entry.description, bodyFont, gapAfter = 10.0)
         }
 
-        drawLine("Projects", headingFont, gapAfter = 8.0)
+        drawLine(content.headings.projects, headingFont, gapAfter = 8.0)
         content.projects.forEach { project ->
             drawLine("${project.name}, ${project.company}", subheadingFont, gapAfter = 2.0)
             drawWrapped(project.description, bodyFont, gapAfter = 2.0)
@@ -84,9 +84,9 @@ private class CvPageWriter(private val context: UIGraphicsPDFRendererContext) {
             }
         }
 
-        drawLine("Contact", headingFont, gapAfter = 8.0)
+        drawLine(content.headings.contact, headingFont, gapAfter = 8.0)
         content.contactLinks.forEach { link ->
-            drawLine("${link.label}: ${link.url}", bodyFont, gapAfter = 2.0)
+            drawLine("${link.label}: ${link.address}", bodyFont, gapAfter = 2.0)
         }
     }
 

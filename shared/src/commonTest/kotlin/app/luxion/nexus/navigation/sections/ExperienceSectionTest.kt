@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
+import app.luxion.nexus.i18n.Language
 import app.luxion.nexus.theme.PortfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -31,9 +32,10 @@ class ExperienceSectionTest {
     }
 
     @Test
-    fun mainEmploymentLeadsAndTheRestGoMostRecentFirst() {
-        assertEquals("FERMAX", entries.first().company)
-        val rest = entries.drop(1)
+    fun rolesAtTheMainEmployerLeadAndTheRestGoMostRecentFirst() {
+        val (mainEmployer, rest) = entries.partition { it.company == entries.first().company }
+        assertEquals(listOf("Mobile Tech Lead", "Senior Mobile Developer"), mainEmployer.map { it.content.getValue(Language.English).role })
+        assertEquals(mainEmployer, entries.take(mainEmployer.size))
         assertEquals(rest.sortedByDescending { it.start.year * 12 + it.start.month }, rest)
     }
 }

@@ -1,6 +1,7 @@
 package app.luxion.nexus.cv
 
 import app.luxion.nexus.i18n.Language
+import app.luxion.nexus.navigation.PortfolioSection
 import app.luxion.nexus.navigation.sections.ContactSection
 import app.luxion.nexus.navigation.sections.ExperienceSection
 import app.luxion.nexus.navigation.sections.HeroAboutSection
@@ -14,6 +15,12 @@ fun buildCvContent(language: Language): CvContent {
         name = hero.name,
         role = hero.role,
         bio = hero.bio,
+        headings = CvContent.Headings(
+            skills = PortfolioSection.Skills.label.getValue(language),
+            experience = PortfolioSection.Experience.label.getValue(language),
+            projects = PortfolioSection.Projects.label.getValue(language),
+            contact = PortfolioSection.Contact.label.getValue(language),
+        ),
         skillCategories = skillCategories.map {
             CvContent.SkillCategory(it.label.getValue(language), it.skills)
         },
@@ -38,7 +45,7 @@ fun buildCvContent(language: Language): CvContent {
             )
         },
         contactLinks = ContactSection.links.map {
-            CvContent.ContactLink(it.label.getValue(language), it.url)
+            CvContent.ContactLink(it.label.getValue(language), it.url.removePrefix("mailto:"))
         },
     )
 }

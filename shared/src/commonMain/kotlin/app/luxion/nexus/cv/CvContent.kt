@@ -4,11 +4,19 @@ data class CvContent(
     val name: String,
     val role: String,
     val bio: String,
+    val headings: Headings,
     val skillCategories: List<SkillCategory>,
     val experience: List<ExperienceEntry>,
     val projects: List<ProjectEntry>,
     val contactLinks: List<ContactLink>,
 ) {
+    data class Headings(
+        val skills: String,
+        val experience: String,
+        val projects: String,
+        val contact: String,
+    )
+
     data class SkillCategory(val label: String, val skills: List<String>)
 
     data class ExperienceEntry(
@@ -27,5 +35,5 @@ data class CvContent(
         val unavailableNote: String?,
     )
 
-    data class ContactLink(val label: String, val url: String)
+    data class ContactLink(val label: String, val address: String)
 }

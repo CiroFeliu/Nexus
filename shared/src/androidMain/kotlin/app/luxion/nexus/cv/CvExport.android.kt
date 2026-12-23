@@ -55,20 +55,20 @@ private class CvPageWriter(private val document: PdfDocument) {
         drawLine(content.role, subheadingPaint, gapAfter = 10f)
         drawWrapped(content.bio, bodyPaint, gapAfter = 14f)
 
-        drawLine("Skills", headingPaint, gapAfter = 8f)
+        drawLine(content.headings.skills, headingPaint, gapAfter = 8f)
         content.skillCategories.forEach { category ->
             drawLine(category.label, subheadingPaint, gapAfter = 2f)
             drawWrapped(category.skills.joinToString(", "), bodyPaint, gapAfter = 8f)
         }
 
-        drawLine("Experience", headingPaint, gapAfter = 8f)
+        drawLine(content.headings.experience, headingPaint, gapAfter = 8f)
         content.experience.forEach { entry ->
             drawLine("${entry.role}, ${entry.company}", subheadingPaint, gapAfter = 2f)
             drawLine(entry.dateRange, metaPaint, gapAfter = 2f)
             drawWrapped(entry.description, bodyPaint, gapAfter = 10f)
         }
 
-        drawLine("Projects", headingPaint, gapAfter = 8f)
+        drawLine(content.headings.projects, headingPaint, gapAfter = 8f)
         content.projects.forEach { project ->
             drawLine("${project.name}, ${project.company}", subheadingPaint, gapAfter = 2f)
             drawWrapped(project.description, bodyPaint, gapAfter = 2f)
@@ -81,9 +81,9 @@ private class CvPageWriter(private val document: PdfDocument) {
             }
         }
 
-        drawLine("Contact", headingPaint, gapAfter = 8f)
+        drawLine(content.headings.contact, headingPaint, gapAfter = 8f)
         content.contactLinks.forEach { link ->
-            drawLine("${link.label}: ${link.url}", bodyPaint, gapAfter = 2f)
+            drawLine("${link.label}: ${link.address}", bodyPaint, gapAfter = 2f)
         }
     }
 
